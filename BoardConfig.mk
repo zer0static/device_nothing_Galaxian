@@ -5,7 +5,6 @@
 #
 
 DEVICE_PATH := device/nothing/Galaxian
-KERNEL_PATH := $(DEVICE_PATH)-kernel
 
 # A/B
 AB_OTA_PARTITIONS := \
@@ -66,7 +65,10 @@ BOARD_RAMDISK_USE_LZ4 := true
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 BOARD_USES_GENERIC_KERNEL_IMAGE := true
 BOARD_KERNEL_IMAGE_NAME := Image.lz4
-BOARD_PREBUILT_DTBOIMAGE := $(KERNEL_PATH)/dtbo.img
+TARGET_KERNEL_PLATFORM_TARGET := mt6878
+TARGET_KERNEL_SOURCE := vendor/nothing/mt6878-device-modules
+TARGET_KERNEL_VERSION := 6.1
+BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilts/dtbo.img
 
 # Kernel (cmdline)
 BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2
@@ -76,37 +78,11 @@ BOARD_KERNEL_CMDLINE += androidboot.console=0
 BOARD_KERNEL_CMDLINE += kasan=off
 BOARD_KERNEL_CMDLINE += rcupdate.rcu_expedited=1 rcu_nocbs=all rcutree.enable_rcu_lazy
 
-# Kernel (prebuilt)
-TARGET_PREBUILT_KERNEL := $(KERNEL_PATH)/$(BOARD_KERNEL_IMAGE_NAME)
-TARGET_PREBUILT_KERNEL_HEADERS := $(KERNEL_PATH)/kernel-uapi-headers.tar.gz
-BOARD_PREBUILT_DTBIMAGE_DIR := $(KERNEL_PATH)/dtb
-
 # Kernel modules
-BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/modules.load.system))
-BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/modules.load.vendor))
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/modules.load.ramdisk))
-BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/modules.load.ramdisk_recovery))
-# Load the touchpanel driver (and its notify/bootinfo dependencies) in recovery
-# mode so the recovery UI can be driven by touch.
-BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD += \
-    bootinfo.ko \
-    touchpanel_event_notify.ko \
-    ft3683g.ko
-ALL_VENDOR_RAMDISK_MODULES := $(sort $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD) $(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD))
-
-BOARD_SYSTEM_KERNEL_MODULE_DIR := $(KERNEL_PATH)/system
-BOARD_VENDOR_KERNEL_MODULE_DIR := $(KERNEL_PATH)/vendor
-
-BOARD_SYSTEM_KERNEL_MODULES := $(addprefix $(BOARD_SYSTEM_KERNEL_MODULE_DIR)/,$(BOARD_SYSTEM_KERNEL_MODULES_LOAD))
-BOARD_VENDOR_KERNEL_MODULES := $(addprefix $(BOARD_VENDOR_KERNEL_MODULE_DIR)/,$(BOARD_VENDOR_KERNEL_MODULES_LOAD))
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES := $(addprefix $(BOARD_VENDOR_KERNEL_MODULE_DIR)/,$(ALL_VENDOR_RAMDISK_MODULES))
-
-BOARD_VENDOR_KERNEL_MODULES += \
-    $(KERNEL_PATH)/vendor/eph861.ko \
-    $(KERNEL_PATH)/vendor/ft3683g.ko \
-    $(KERNEL_PATH)/vendor/gps_pwr.ko \
-    $(KERNEL_PATH)/vendor/gps_scp.ko \
-    $(KERNEL_PATH)/vendor/tui-common.ko
+BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules.load))
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules.load.vendor_boot))
+BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules.load.recovery))
+BOOT_KERNEL_MODULES := $(sort $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD) $(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD))
 
 # Partitions
 BOARD_FLASH_BLOCK_SIZE := 4096
