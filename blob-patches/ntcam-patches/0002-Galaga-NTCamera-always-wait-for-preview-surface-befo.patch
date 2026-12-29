@@ -1,7 +1,7 @@
-From 0a7ffe7f24a7d9b1fbdfb987f9939172d5549439 Mon Sep 17 00:00:00 2001
-From: Sujan Bimali <sujanbimali999@gmail.com>
-Date: Mon, 12 Oct 2026 01:59:32 +0545
-Subject: [PATCH 2/2] Galaga: NTCamera: always wait for preview surface before
+From d73639a4f79c095586738513ab039ff237c14d32 Mon Sep 17 00:00:00 2001
+From: Samaksh Kamboj <samakshk4@gmail.com>
+Date: Wed, 30 Dec 2026 02:13:26 +0530
+Subject: [PATCH 2/3] Galaga: NTCamera: always wait for preview surface before
  creating session
 
 ---
@@ -9,21 +9,27 @@ Subject: [PATCH 2/2] Galaga: NTCamera: always wait for preview surface before
  1 file changed, 7 insertions(+), 30 deletions(-)
 
 diff --git a/smali_classes5/com/nothing/cameracore/context/module/ModuleContext.smali b/smali_classes5/com/nothing/cameracore/context/module/ModuleContext.smali
-index f838f766..1055058b 100644
+index b06d2f07..cb3f93ac 100644
 --- a/smali_classes5/com/nothing/cameracore/context/module/ModuleContext.smali
 +++ b/smali_classes5/com/nothing/cameracore/context/module/ModuleContext.smali
-@@ -2434,38 +2434,15 @@
+@@ -3241,38 +3241,15 @@
  .end method
  
  .method private needWaitSurfaceToCreateSession()Z
 -    .locals 3
--
--    .line 943
++    .locals 1
+ 
+-    .line 1050
 -    iget-object p0, p0, Lcom/nothing/cameracore/context/module/ModuleContext;->mSubMode:Lcom/nothing/cameracore/context/module/submode/SubModeInterface;
--
++    # PATCH: always wait for the preview SurfaceTexture before creating the
++    # session. Avoids the deferred-OutputConfiguration path whose
++    # finalizeOutputConfigurations() throws "Deferred config is not part of
++    # this session" on Android 17.
++    const/4 v0, 0x1
+ 
 -    if-eqz p0, :cond_1
 -
--    .line 945
+-    .line 1052
 -    invoke-interface {p0}, Lcom/nothing/cameracore/context/module/submode/SubModeInterface;->getSessionType()I
 -
 -    move-result v0
@@ -34,7 +40,7 @@ index f838f766..1055058b 100644
 -
 -    if-eq v0, v1, :cond_0
 -
--    .line 946
+-    .line 1053
 -    invoke-interface {p0}, Lcom/nothing/cameracore/context/module/submode/SubModeInterface;->getSessionType()I
 -
 -    move-result p0
@@ -43,21 +49,15 @@ index f838f766..1055058b 100644
 -
 -    :cond_0
 -    return v2
-+    .locals 1
- 
+-
 -    :cond_1
 -    const/4 p0, 0x0
-+    # PATCH: always wait for the preview SurfaceTexture before creating the
-+    # session. Avoids the deferred-OutputConfiguration path whose
-+    # finalizeOutputConfigurations() throws "Deferred config is not part of
-+    # this session" on Android 17.
-+    const/4 v0, 0x1
- 
+-
 -    return p0
 +    return v0
  .end method
  
- .method private onCameraCaptureSessionConfigured(Landroid/hardware/camera2/CameraCaptureSession;)V
+ .method private onCameraCaptureSessionConfigured(Landroid/hardware/camera2/CameraCaptureSession;I)Z
 -- 
-2.55.0
+2.56.1
 

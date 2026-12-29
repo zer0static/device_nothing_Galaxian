@@ -47,6 +47,18 @@ def nt_gallery_prebuilt_impl(ctx, file, file_path, *args, **kwargs):
     shutil.copy(prebuilt, file_path)
 
 
+def fix_ims_apktool_yml(ctx, file, file_path, *args, tmp_dir=None, **kwargs):
+    yml_path = os.path.join(tmp_dir, 'apktool.yml')
+    if not os.path.exists(yml_path):
+        return
+    with open(yml_path, 'r') as f:
+        text = f.read()
+    updated = text.replace('  packageName: \n', '  packageName: com.mediatek.ims\n')
+    if updated != text:
+        with open(yml_path, 'w') as f:
+            f.write(updated)
+
+
 blob_fixups: blob_fixups_user_type = {
     (
         'system_ext/etc/init/init.vtservice.rc',
@@ -54,7 +66,10 @@ blob_fixups: blob_fixups_user_type = {
     ): blob_fixup()
         .regex_replace('start', 'enable'),
     'system_ext/priv-app/ImsService/ImsService.apk': blob_fixup()
-        .apktool_patch('ims-patches'),
+        .apktool_unpack('ims-patches')
+        .patch_dir('ims-patches')
+        .call(fix_ims_apktool_yml)
+        .apktool_pack(),
     'system_ext/lib64/libimsma.so': blob_fixup()
         .replace_needed('libsink.so', 'libsink-mtk.so'),
     'system_ext/lib64/libsink-mtk.so': blob_fixup()
@@ -145,9 +160,10 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libformatter.so', 'libformatter-v33.so'),
     'system_ext/lib64/libsink-mtk.so': blob_fixup()
         .add_needed('libaudioclient_shim.so'),
-    'system_ext/lib64/vendor.mediatek.hardware.camera.isphal-V1-ndk.so' : blob_fixup()
-        .replace_needed('android.hardware.graphics.common-V6-ndk.so','android.hardware.graphics.common-V7-ndk.so'),
-    'vendor/lib64/vendor.noth.hardware.camera-service-impl.so' : blob_fixup()
+    (
+        'vendor/lib64/libntcamallocator.so',
+        'vendor/lib64/vendor.noth.hardware.camera-service-impl.so',
+    ): blob_fixup()
         .add_needed('libui_shim.so'),
     'vendor/lib64/libntcamskia.so' : blob_fixup()
         .add_needed('libnativewindow.so'),

@@ -1,16 +1,18 @@
-From 47b63c63d16098eb707e0ab8591e65833da55cc8 Mon Sep 17 00:00:00 2001
-From: Erfan Abdi <erfangplus@gmail.com>
-Date: Wed, 25 Feb 2026 14:19:09 +0530
+From 5a418c61f97d841ac52e204213e66a667973a16f Mon Sep 17 00:00:00 2001
+From: Samaksh Kamboj <samakshk4@gmail.com>
+Date: Wed, 30 Dec 2026 02:09:20 +0530
 Subject: [PATCH 1/2] ImsService: Switch to shared libs to mtk frameworks
+
 ---
  AndroidManifest.xml | 4 ++++
  1 file changed, 4 insertions(+)
+
 diff --git a/AndroidManifest.xml b/AndroidManifest.xml
-index 181da75..c816c99 100644
+index c67a619..2c54373 100644
 --- a/AndroidManifest.xml
 +++ b/AndroidManifest.xml
-@@ -50,6 +50,10 @@
-     <application android:allowBackup="false" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:directBootAware="true" android:extractNativeLibs="false" android:label="ImsApp" android:name="com.mediatek.ims.ImsApp" android:persistent="true" android:usesNonSdkApi="true">
+@@ -51,6 +51,10 @@
+     <application android:allowBackup="false" android:directBootAware="true" android:extractNativeLibs="false" android:label="ImsApp" android:name="com.mediatek.ims.ImsApp" android:persistent="true" android:usesNonSdkApi="true">
          <uses-library android:name="com.mediatek.ims.oemplugin" android:required="false"/>
          <uses-library android:name="com.mediatek.ims.plugin" android:required="false"/>
 +        <uses-library android:name="mediatek-ims-base" android:required="true"/>
@@ -21,5 +23,5 @@ index 181da75..c816c99 100644
              <meta-data android:name="android.telephony.ims.RCS_FEATURE" android:value="true"/>
              <meta-data android:name="android.telephony.ims.MMTEL_FEATURE" android:value="true"/>
 -- 
-2.53.0
+2.56.1
 

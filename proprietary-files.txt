@@ -1,4 +1,4 @@
-# All proprietary files from this list are from Galaxian_B4.1-261029-1756
+# All proprietary files from this list are from Galaxian_C5.0-261215-1801
 
 # AAL
 vendor/lib64/mt6878/libaal_cust_func.so;SYMLINK=vendor/lib64/libaal_cust_func.so
@@ -1272,7 +1272,7 @@ vendor/lib64/libwifi-hal.so:vendor/lib64/libwifi-hal-mtk.so;FIX_SONAME
 # NT Camera (ported from Galaga nt-cam-test, verify against stock dump)
 vendor/bin/hw/vendor.noth.hardware.camera-service
 vendor/etc/init/vendor.noth.hardware.camera-service.rc
-vendor/etc/vintf/manifest/vendor.noth.hardware.camera-service.xml
+vendor/etc/vintf/manifest/vendor.noth.hardware.camera-service-v1.xml
 vendor/lib64/camera/node/com.nothing.node.b2j.so
 vendor/lib64/camera/node/com.nothing.node.b2y.so
 vendor/lib64/camera/node/com.nothing.node.beauty.so
@@ -1282,6 +1282,8 @@ vendor/lib64/camera/node/com.nothing.node.cfr.so
 vendor/lib64/camera/node/com.nothing.node.darkvision.so
 vendor/lib64/camera/node/com.nothing.node.dmp.so
 vendor/lib64/camera/node/com.nothing.node.filter.so
+vendor/lib64/libcameradecision.so
+vendor/lib64/libcolorful.so
 vendor/lib64/camera/node/com.nothing.node.frt.so
 vendor/lib64/camera/node/com.nothing.node.jpeg.so
 vendor/lib64/camera/node/com.nothing.node.jpegr.so
@@ -1371,10 +1373,9 @@ system_ext/etc/permissions/privapp-permissions-NTCamera.xml
 system_ext/framework/androidx.camera.extensions.impl.advanced.jar
 system_ext/priv-app/NTCamera/NTCamera.apk;OVERRIDES=Camera2,Aperture
 vendor/etc/camera/Algomark/AJensonPro-Semibold.otf
-vendor/etc/camera/Arabicfont/NotoNaskhArabic.ttf
-vendor/etc/camera/Ndotfont/Ndot-55.otf
+vendor/etc/camera/NdotFont/Ndot-55.otf
 vendor/etc/camera/Robotofont/Roboto-55.ttf
-vendor/etc/camera/SansCJKfont/NotoSansCJK.ttc
+vendor/etc/camera/SansCJKFont/NotoSansCJK.ttc
 vendor/etc/camera/AI_Seg_v0.2.29.1_nothing.bin
 vendor/etc/camera/CFR_para4_Nothing_23111_UW_v8200-4.bin
 vendor/etc/camera/CFR_para4_Nothing_23111_W_v8210-1.bin
@@ -1577,7 +1578,6 @@ vendor/lib64/libapusys.so
 vendor/lib64/libneuron_graph_delegate.mtk.so
 vendor/lib64/libneuron_platform.so
 vendor/lib64/vendor.mediatek.hardware.apuware.utils@2.0.so
-system/lib64/libnelib.so
 system_ext/etc/permissions/privapp-permissions-NothingExperience.xml
 system_ext/priv-app/NTGallery/NTGallery.apk|b9e2ed081fb0c4102b4d3671cda2410893c05c46|d3fb6805a266546e6ccca7fba2c43b7505d59e78;OVERRIDES=Glimpse,Gallery,Gallery3D,GalleryNew3D,Gallery2
 system_ext/priv-app/NothingExperience/NothingExperience.apk
