@@ -10,6 +10,7 @@ allow vendor_hal_charge_default sysfs_batteryinfo:dir { read open search };
 allow vendor_hal_charge_default sysfs_batteryinfo:file { getattr open read write };
 allow vendor_hal_charge_default sysfs_therm:dir { read open search };
 allow vendor_hal_charge_default sysfs_therm:file { read getattr open };
+allow vendor_hal_charge_default vendor_proc_charger:dir search;
 allow vendor_hal_charge_default vendor_proc_charger:file { read getattr open };
 allow vendor_hal_charge_default proc_touchpanel:dir { open search };
 allow vendor_hal_charge_default proc_touchpanel:file { write getattr open };
