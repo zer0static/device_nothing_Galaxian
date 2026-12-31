@@ -40,7 +40,17 @@ def lib_fixup_audio_common_types_v5(
     return 'android.media.audio.common.types-V5-cpp'
 
 
+def lib_fixup_audiofoundation(
+    lib: str,
+    partition: str,
+    *args,
+    **kwargs,
+):
+    return f'{lib}_system' if partition in ('system', 'system_ext', 'product') else lib
+
+
 lib_fixups: lib_fixups_user_type = {
+    'libaudiofoundation': lib_fixup_audiofoundation,
     (
         'android.media.audio.common.types-V4-cpp',
         'android.media.audio.common.types-V6-cpp',
