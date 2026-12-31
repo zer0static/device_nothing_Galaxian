@@ -31,7 +31,20 @@ def lib_fixup_vendor_suffix(lib: str, partition: str, *args, **kwargs):
     return f'{lib}-{partition}' if partition == 'vendor' else lib
 
 
+def lib_fixup_audio_common_types_v5(
+    lib: str,
+    partition: str,
+    *args,
+    **kwargs,
+):
+    return 'android.media.audio.common.types-V5-cpp'
+
+
 lib_fixups: lib_fixups_user_type = {
+    (
+        'android.media.audio.common.types-V4-cpp',
+        'android.media.audio.common.types-V6-cpp',
+    ): lib_fixup_audio_common_types_v5,
     **lib_fixups,
     'vendor.mediatek.hardware.videotelephony-V1-ndk': lib_fixup_vendor_suffix,
 }
@@ -60,6 +73,11 @@ def fix_ims_apktool_yml(ctx, file, file_path, *args, tmp_dir=None, **kwargs):
 
 
 blob_fixups: blob_fixups_user_type = {
+    'vendor/lib64/libofflineproc_jni_aidl.so': blob_fixup()
+        .replace_needed(
+            'android.media.audio.common.types-V6-cpp.so',
+            'android.media.audio.common.types-V5-cpp.so',
+        ),
     (
         'system_ext/etc/init/init.vtservice.rc',
         'vendor/etc/init/android.hardware.neuralnetworks-shim-service-mtk.rc'
