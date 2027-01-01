@@ -15,3 +15,14 @@ cc_library_shared {
     ],
     system_ext_specific: true,
 }
+
+cc_library_shared {
+    name: "libgui_shim_mtk",
+    srcs: ["GuiShim.cpp"],
+    shared_libs: [
+        "libgui",
+        "libui",
+        "libutils",
+    ],
+    system_ext_specific: true,
+}
