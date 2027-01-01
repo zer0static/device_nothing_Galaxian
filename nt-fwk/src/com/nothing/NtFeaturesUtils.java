@@ -176,11 +176,12 @@ public class NtFeaturesUtils {
   public static final int NTF_WIFI_RECOVERY = 135;
 
     private static final BitSet sFeatures;
+    private static final String FEATURE_PREFIX = "ro.vendor.nothing.feature.";
 
     static {
-        final String fullProp = SystemProperties.get("ro.vendor.nothing.feature.base", "0");
-        final String productDiffProp = SystemProperties.get("ro.vendor.nothing.feature.diff.product." + Build.PRODUCT, "0");
-        final String deviceDiffProp = SystemProperties.get("ro.vendor.nothing.feature.diff.device." + Build.DEVICE, "0");
+        final String fullProp = SystemProperties.get(FEATURE_PREFIX + "base", "0");
+        final String productDiffProp = getProductDiffProp();
+        final String deviceDiffProp = SystemProperties.get(FEATURE_PREFIX + "diff.device." + Build.DEVICE, "0");
 
         int bitsetSize = maxLength(replace(fullProp),replace(productDiffProp),replace(deviceDiffProp)) * 4;
 
@@ -189,6 +190,27 @@ public class NtFeaturesUtils {
         base(new BigInteger(replace(fullProp), 16));
         change(new BigInteger(replace(productDiffProp), 16));
         change(new BigInteger(replace(deviceDiffProp), 16));
+    }
+
+    private static String getProductDiffProp() {
+        final String[] products = {
+            Build.PRODUCT,
+            SystemProperties.get("ro.product.vendor.name", ""),
+            SystemProperties.get("ro.product.odm.name", ""),
+            SystemProperties.get("ro.product.system_ext.name", ""),
+            SystemProperties.get("ro.product.product.name", ""),
+        };
+
+        for (String product : products) {
+            if (product == null || product.isEmpty()) {
+                continue;
+            }
+            String value = SystemProperties.get(FEATURE_PREFIX + "diff.product." + product, "");
+            if (!value.isEmpty() && !value.equals("0")) {
+                return value;
+            }
+        }
+        return "0";
     }
 
     public static boolean isSupport(int... features) {
