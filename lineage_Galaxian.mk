@@ -30,3 +30,25 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     DeviceName=Galaxian \
     BuildDesc="sys_mssi_64_64only_ww_armv82-user 17 CP2A.260605.016 2612151801 release-keys" \
     BuildFingerprint=Nothing/Galaxian/Galaxian:17/CP2A.260605.016/2612151801:user/release-keys
+
+RISING_BATTERY_CAPACITY := 5000
+
+# Lunch banner maintainer variable
+RISING_MAINTAINER="zer0static"
+
+# Chipset/Maintainer properties (ro.rising.chipset/ro.rising.maintainer) 
+# Set RISING_MAINTAINER for version control 
+# (Optional if builder is setting properties via init_<device>.cpp)
+PRODUCT_BUILD_PROP_OVERRIDES += \
+    RisingChipset="Dimensity 7300 Pro" \
+    RisingMaintainer="zer0static"
+
+RISING_MAINTAINER := zer0static
+
+# Disable/enable blur support, false by default
+TARGET_ENABLE_BLUR := true
+
+# Whether to ship aperture camera, false by default
+PRODUCT_NO_CAMERA := true
+
+WITH_GMS := true
